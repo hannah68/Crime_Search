@@ -1,6 +1,5 @@
 import type { CrimeWithPostcode } from "../api/crimeStreetApi";
 import {
-	getFilteredRowModel,
 	type ColumnFiltersState,
 	type OnChangeFn,
 	useReactTable,
@@ -40,7 +39,6 @@ const columns: ColumnDef<CrimeWithPostcode>[] = [
 		accessorKey: "postcode",
 		header: "Search postcode",
 		cell: FilterableCell,
-		filterFn: "equals",
 	},
 	{
 		accessorKey: "month",
@@ -54,14 +52,12 @@ const columns: ColumnDef<CrimeWithPostcode>[] = [
 		accessorKey: "category",
 		header: "Crime type",
 		cell: FilterableCell,
-		filterFn: "equals",
 	},
 	{
 		id: "outcome",
 		accessorFn: (row) => row.outcome_status?.category ?? "No outcome recorded",
 		header: "Outcome status",
 		cell: FilterableCell,
-		filterFn: "equals",
 	},
 ];
 
@@ -74,7 +70,7 @@ export const CrimeTable = ({
 		data: crimes,
 		columns,
 		getCoreRowModel: getCoreRowModel(),
-		getFilteredRowModel: getFilteredRowModel(),
+		manualFiltering: true,
 		state: {
 			columnFilters,
 		},

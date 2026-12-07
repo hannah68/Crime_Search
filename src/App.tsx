@@ -1,6 +1,9 @@
 import { CrimeSearchForm } from "./component/CrimeSearchForm";
 import { Header } from "./component/Header";
-import { useCrimeSearchParams } from "./hooks/useCrimeSearchParams";
+import {
+	useCrimeSearchParams,
+	type CrimeSearchParams,
+} from "./hooks/useCrimeSearchParams";
 import "./index.css";
 import { usePostcodeQueries } from "./hooks/usePostcodeQueries";
 import { useCrimeQueries } from "./hooks/useCrimeQueries";
@@ -9,6 +12,7 @@ import { CrimeOverview } from "./component/CrimeOverview";
 import type { ColumnFiltersState } from "@tanstack/react-table";
 import { useState } from "react";
 import { CrimeTable } from "./component/CrimeTable";
+import { filterCrimes } from "./utils/filterCrimes";
 
 function App() {
 	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -26,6 +30,13 @@ function App() {
 		months,
 	);
 
+	const filteredCrimes = filterCrimes(crimes, columnFilters);
+
+	const handleSearch = (params: CrimeSearchParams) => {
+		setColumnFilters([]);
+		updateSearchParams(params);
+	};
+
 	return (
 		<div className="min-h-screen bg-page">
 			<Header />
@@ -33,7 +44,7 @@ function App() {
 			<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
 				<CrimeSearchForm
 					key={JSON.stringify(crimeSearchParams)}
-					onSearch={updateSearchParams}
+					onSearch={handleSearch}
 					crimeSearchParams={crimeSearchParams}
 				/>
 
@@ -87,9 +98,9 @@ function App() {
 
 				{crimes.length > 0 && (
 					<>
-						<CrimeOverview crimes={crimes} />
+						<CrimeOverview crimes={filteredCrimes} />
 						<CrimeTable
-							crimes={crimes}
+							crimes={filteredCrimes}
 							columnFilters={columnFilters}
 							onColumnFiltersChange={setColumnFilters}
 						/>
