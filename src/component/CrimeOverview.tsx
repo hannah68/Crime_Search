@@ -1,4 +1,5 @@
-import { calculateCrimeStats, type Crime } from "../utils/calculateCrimeStats";
+import type { Crime } from "../api/crimeStreetApi";
+import { calculateCrimeStats } from "../utils/calculateCrimeStats";
 import { CrimeBar } from "./CrimeBar";
 
 type CrimeOverviewProps = {
@@ -11,7 +12,7 @@ export const CrimeOverview = ({ crimes }: CrimeOverviewProps) => {
 
 	return (
 		<section className="space-y-4">
-			<h2 className="text-xl font-semibold">Crime overview</h2>
+			<h2 className="text-xl font-semibold mt-2">Crime overview</h2>
 
 			<div className="rounded-lg border border-slate-200 bg-white p-5">
 				<p className="text-sm text-slate-600">Total reported crimes</p>

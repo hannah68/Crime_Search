@@ -9,11 +9,17 @@ import {
 	type CellContext,
 	getPaginationRowModel,
 } from "@tanstack/react-table";
+import { FilterSelect } from "./FilterSelect";
 
 type CrimeTableProps = {
 	crimes: CrimeWithPostcode[];
 	columnFilters: ColumnFiltersState;
 	onColumnFiltersChange: OnChangeFn<ColumnFiltersState>;
+	filterOptions: {
+		postcode: string[];
+		category: string[];
+		outcome: string[];
+	};
 };
 
 const FilterableCell = ({
@@ -65,6 +71,7 @@ const columns: ColumnDef<CrimeWithPostcode>[] = [
 export const CrimeTable = ({
 	crimes,
 	columnFilters,
+	filterOptions,
 	onColumnFiltersChange,
 }: CrimeTableProps) => {
 	const table = useReactTable({
@@ -88,6 +95,37 @@ export const CrimeTable = ({
 
 	return (
 		<div className="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-white">
+			<div className="grid grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-3">
+				<FilterSelect
+					label="Postcode"
+					placeholder="All postcodes"
+					options={filterOptions.postcode}
+					value={String(table.getColumn("postcode")?.getFilterValue() ?? "")}
+					onChange={(value) =>
+						table.getColumn("postcode")?.setFilterValue(value || undefined)
+					}
+				/>
+
+				<FilterSelect
+					label="Crime type"
+					placeholder="All crime types"
+					options={filterOptions.category}
+					value={String(table.getColumn("category")?.getFilterValue() ?? "")}
+					onChange={(value) =>
+						table.getColumn("category")?.setFilterValue(value || undefined)
+					}
+				/>
+
+				<FilterSelect
+					label="Outcome status"
+					placeholder="All outcomes"
+					options={filterOptions.outcome}
+					value={String(table.getColumn("outcome")?.getFilterValue() ?? "")}
+					onChange={(value) =>
+						table.getColumn("outcome")?.setFilterValue(value || undefined)
+					}
+				/>
+			</div>
 			<div className="flex min-h-14 flex-wrap items-center gap-3 px-4 py-3">
 				<span className="text-sm font-medium text-slate-700">Filters:</span>
 				{columnFilters.map((filter) => (

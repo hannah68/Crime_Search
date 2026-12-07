@@ -47,6 +47,18 @@ function App() {
 		hasSuccessfulCrimeQuery &&
 		crimes.length === 0;
 
+	const filterOptions = {
+		postcode: [...new Set(crimes.map((crime) => crime.postcode))].sort(),
+		category: [...new Set(crimes.map((crime) => crime.category))].sort(),
+		outcome: [
+			...new Set(
+				crimes.map(
+					(crime) => crime.outcome_status?.category ?? "No outcome recorded",
+				),
+			),
+		].sort(),
+	};
+
 	return (
 		<div className="min-h-screen bg-page">
 			<Header />
@@ -143,6 +155,7 @@ function App() {
 							crimes={filteredCrimes}
 							columnFilters={columnFilters}
 							onColumnFiltersChange={setColumnFilters}
+							filterOptions={filterOptions}
 						/>
 					</>
 				)}
