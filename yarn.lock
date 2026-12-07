@@ -730,6 +730,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tanstack/query-core@npm:5.108.5":
+  version: 5.108.5
+  resolution: "@tanstack/query-core@npm:5.108.5"
+  checksum: 10c0/0f2f30de2d4bd3c37dbecb8b16e409db83e7427f6646abe7ffe4e5645f8932a9248538b3551813c206bc8edd580e0a7135f4845f1821311a15e91cbad0da9d44
+  languageName: node
+  linkType: hard
+
+"@tanstack/react-query@npm:^5.108.5":
+  version: 5.108.5
+  resolution: "@tanstack/react-query@npm:5.108.5"
+  dependencies:
+    "@tanstack/query-core": "npm:5.108.5"
+  peerDependencies:
+    "@types/react": ^18 || ^19
+    react: ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/2b8c9cd37369074fe7bc1448053f2b7f229d11a6522a74fabfa96156c067aeafaf41333a4cb95dc973e0bc0da38cf448d839e5b047364e9f6c927b523f3a199a
+  languageName: node
+  linkType: hard
+
 "@tybys/wasm-util@npm:^0.10.3":
   version: 0.10.5
   resolution: "@tybys/wasm-util@npm:0.10.5"
@@ -1058,12 +1080,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cookie@npm:^1.0.1":
+  version: 1.1.1
+  resolution: "cookie@npm:1.1.1"
+  checksum: 10c0/79c4ddc0fcad9c4f045f826f42edf54bcc921a29586a4558b0898277fa89fb47be95bc384c2253f493af7b29500c830da28341274527328f18eba9f58afa112c
+  languageName: node
+  linkType: hard
+
 "crime-search@workspace:.":
   version: 0.0.0-use.local
   resolution: "crime-search@workspace:."
   dependencies:
     "@eslint/js": "npm:^10.0.1"
     "@tailwindcss/vite": "npm:^4.3.5"
+    "@tanstack/react-query": "npm:^5.108.5"
     "@types/node": "npm:^26.6.6"
     "@types/react": "npm:^19.3.0"
     "@types/react-dom": "npm:^19.3.0"
@@ -1074,6 +1104,7 @@ __metadata:
     globals: "npm:^17.14.0"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
+    react-router-dom: "npm:^7.18.7"
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:~6.0.3"
     typescript-eslint: "npm:^8.73.0"
@@ -1937,6 +1968,37 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-router-dom@npm:^7.18.7":
+  version: 7.18.7
+  resolution: "react-router-dom@npm:7.18.7"
+  dependencies:
+    react-router: "npm:7.18.7"
+  peerDependencies:
+    react: ">=18"
+    react-dom: ">=18"
+  checksum: 10c0/3fab30eca16a629d379c166d51f541fd710facc38a344931dd4ee9889f47100fe011a34a10eec00d6f39eb3a9b7a21beeea541896597311cba28d31a4480d077
+  languageName: node
+  linkType: hard
+
+"react-router@npm:7.18.7":
+  version: 7.18.7
+  resolution: "react-router@npm:7.18.7"
+  dependencies:
+    cookie: "npm:^1.0.1"
+    set-cookie-parser: "npm:^2.6.0"
+  peerDependencies:
+    "@types/react": ">=18"
+    react: ">=18"
+    react-dom: ">=18"
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10c0/6c7010ae75e15d55c663921f7e7083ec2bbb4859d70158f11e24f28f97132317abf9aaa4a2545b34da35623ee26a67f0367016c1d10a9c261f5c7ae518e352d0
+  languageName: node
+  linkType: hard
+
 "react@npm:^19.3.1":
   version: 19.3.1
   resolution: "react@npm:19.3.1"
@@ -2027,6 +2089,13 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
+  languageName: node
+  linkType: hard
+
+"set-cookie-parser@npm:^2.6.0":
+  version: 2.7.3
+  resolution: "set-cookie-parser@npm:2.7.3"
+  checksum: 10c0/cf15a6124afd833b09d0d7b60148ba8b2a09cb8e7a4c4d5826a1fcbcd6c11bda338f6d728511ceb79fa977aca7b8025e1f6bec5d27faab4875aa5a707e5735b8
   languageName: node
   linkType: hard
 
