@@ -1,21 +1,4 @@
-export type Crime = {
-	id: number;
-	category: string;
-	month: string;
-	persistent_id: string;
-	location: {
-		latitude: string;
-		longitude: string;
-		street: {
-			id: number;
-			name: string;
-		};
-	};
-	outcome_status: {
-		category: string;
-		date: string;
-	} | null;
-};
+import type { Crime } from "../api/crimeStreetApi";
 
 export const calculateCrimeStats = (crimes: Crime[]) => {
 	const categoryCounts: Record<string, number> = {};

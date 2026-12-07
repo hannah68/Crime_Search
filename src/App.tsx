@@ -6,8 +6,12 @@ import { usePostcodeQueries } from "./hooks/usePostcodeQueries";
 import { useCrimeQueries } from "./hooks/useCrimeQueries";
 import { getMonths } from "./utils/getMonths";
 import { CrimeOverview } from "./component/CrimeOverview";
+import type { ColumnFiltersState } from "@tanstack/react-table";
+import { useState } from "react";
+import { CrimeTable } from "./component/CrimeTable";
 
 function App() {
+	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 	const { updateSearchParams, crimeSearchParams } = useCrimeSearchParams();
 
 	const { resolvedPostcodes, failedPostcodes, isPostcodeLoading } =
@@ -81,7 +85,16 @@ function App() {
 					</div>
 				)}
 
-				{crimes.length > 0 && <CrimeOverview crimes={crimes} />}
+				{crimes.length > 0 && (
+					<>
+						<CrimeOverview crimes={crimes} />
+						<CrimeTable
+							crimes={crimes}
+							columnFilters={columnFilters}
+							onColumnFiltersChange={setColumnFilters}
+						/>
+					</>
+				)}
 			</main>
 		</div>
 	);
