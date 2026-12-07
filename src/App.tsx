@@ -3,23 +3,24 @@ import { Header } from "./component/Header";
 import { useCrimeSearchParams } from "./hooks/useCrimeSearchParams";
 import "./index.css";
 import { usePostcodeQueries } from "./hooks/usePostcodeQueries";
+import { useCrimeQueries } from "./hooks/useCrimeQueries";
+import { getMonths } from "./utils/getMonths";
+import { CrimeOverview } from "./component/CrimeOverview";
 
 function App() {
 	const { updateSearchParams, crimeSearchParams } = useCrimeSearchParams();
 
-	const {
-		postcodeResults,
+	const { resolvedPostcodes, failedPostcodes, isPostcodeLoading } =
+		usePostcodeQueries(crimeSearchParams?.postcodes || []);
+
+	const months = crimeSearchParams
+		? getMonths(crimeSearchParams.fromMonth, crimeSearchParams.toMonth)
+		: [];
+
+	const { crimes, crimeErrors, isCrimeLoading } = useCrimeQueries(
 		resolvedPostcodes,
-		failedPostcodes,
-		isPostcodeLoading,
-	} = usePostcodeQueries(crimeSearchParams?.postcodes || []);
-
-	console.log(postcodeResults);
-	console.log(111, resolvedPostcodes);
-	console.log(222, failedPostcodes);
-	console.log(333, isPostcodeLoading);
-
-	console.log(crimeSearchParams);
+		months,
+	);
 
 	return (
 		<div className="min-h-screen bg-page">
@@ -60,6 +61,27 @@ function App() {
 						)}
 					</div>
 				)}
+
+				{isCrimeLoading && <p>Loading crime data...</p>}
+
+				{crimeErrors.length > 0 && (
+					<div
+						role="alert"
+						className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4"
+					>
+						<h3 className="mb-2 text-sm font-semibold text-red-800">
+							Some crime data could not be retrieved
+						</h3>
+
+						<ul className="list-disc pl-5 text-sm text-red-700">
+							{crimeErrors.map((error) => (
+								<li key={error}>{error}</li>
+							))}
+						</ul>
+					</div>
+				)}
+
+				{crimes.length > 0 && <CrimeOverview crimes={crimes} />}
 			</main>
 		</div>
 	);

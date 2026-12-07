@@ -1,6 +1,14 @@
 import { useQueries } from "@tanstack/react-query";
 import { fetchPostcodeData } from "../api/postcodeApi";
 
+export type ResolvedPostcode = {
+	postcode: string;
+	status: "success";
+	latitude: number;
+	longitude: number;
+	error?: undefined;
+}[];
+
 export const usePostcodeQueries = (postcodes: string[]) => {
 	const postcodeQueries = useQueries({
 		queries:
@@ -40,8 +48,8 @@ export const usePostcodeQueries = (postcodes: string[]) => {
 		return {
 			postcode,
 			status: "success" as const,
-			latitude: query.data.data.latitude,
-			longitude: query.data.data.longitude,
+			latitude: Number(query.data.data.latitude),
+			longitude: Number(query.data.data.longitude),
 		};
 	});
 
@@ -49,7 +57,7 @@ export const usePostcodeQueries = (postcodes: string[]) => {
 		(result) => result.status === "success",
 	);
 
-	const failedPostcodes = postcodeResults
+	const failedPostcodes: string[] = postcodeResults
 		.filter((result) => result.status === "error")
 		.map((result) => result.postcode);
 
