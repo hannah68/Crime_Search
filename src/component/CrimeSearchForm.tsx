@@ -2,7 +2,10 @@ import { useState } from "react";
 import type { CrimeSearchParams } from "../hooks/useCrimeSearchParams";
 
 interface CrimeSearchFormProps {
-	onSearch: (crimeSearchParams: CrimeSearchParams) => void;
+	onSearch: (
+		crimeSearchParams: CrimeSearchParams,
+		invalidPostcodes: string[],
+	) => void;
 	crimeSearchParams: CrimeSearchParams | null;
 }
 
@@ -45,14 +48,14 @@ export const CrimeSearchForm = ({
 			setError("End month must be on or after the start month.");
 			return;
 		}
-		if (invalidPostcodes.length > 0) {
-			setError(`Invalid postcodes: ${invalidPostcodes.join(", ")}`);
-		}
-		onSearch({
-			postcodes: validPostcodes,
-			fromMonth: formData.fromMonth,
-			toMonth: formData.toMonth,
-		});
+		onSearch(
+			{
+				postcodes: validPostcodes,
+				fromMonth: formData.fromMonth,
+				toMonth: formData.toMonth,
+			},
+			invalidPostcodes,
+		);
 	};
 
 	return (

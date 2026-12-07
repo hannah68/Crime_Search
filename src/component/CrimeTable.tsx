@@ -7,6 +7,7 @@ import {
 	flexRender,
 	type ColumnDef,
 	type CellContext,
+	getPaginationRowModel,
 } from "@tanstack/react-table";
 
 type CrimeTableProps = {
@@ -69,17 +70,26 @@ export const CrimeTable = ({
 	const table = useReactTable({
 		data: crimes,
 		columns,
+		getPaginationRowModel: getPaginationRowModel(),
 		getCoreRowModel: getCoreRowModel(),
 		manualFiltering: true,
 		state: {
 			columnFilters,
 		},
 		onColumnFiltersChange,
+		initialState: {
+			pagination: {
+				pageIndex: 0,
+				pageSize: 10,
+			},
+		},
+		autoResetPageIndex: true,
 	});
 
 	return (
-		<div className="overflow-x-auto rounded-lg border border-slate-200 mt-5">
-			<div className="mb-4 pl-2 flex min-h-10 flex-wrap items-center gap-2">
+		<div className="mt-5 overflow-hidden rounded-lg border border-slate-200 bg-white">
+			<div className="flex min-h-14 flex-wrap items-center gap-3 px-4 py-3">
+				<span className="text-sm font-medium text-slate-700">Filters:</span>
 				{columnFilters.map((filter) => (
 					<button
 						type="button"
@@ -87,7 +97,7 @@ export const CrimeTable = ({
 						onClick={() =>
 							table.getColumn(filter.id)?.setFilterValue(undefined)
 						}
-						className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-900 cursor-pointer"
+						className="cursor-pointer rounded-md border border-blue-200 bg-blue-50 px-3 py-1 text-sm text-primary transition-colors hover:bg-blue-100"
 					>
 						{String(filter.value)} ×
 					</button>
@@ -125,7 +135,10 @@ export const CrimeTable = ({
 
 				<tbody className="divide-y divide-slate-200">
 					{table.getRowModel().rows.map((row) => (
-						<tr key={row.id} className="bg-white hover:bg-slate-50">
+						<tr
+							key={row.id}
+							className="odd:bg-white even:bg-slate-50/60 hover:bg-blue-50/50"
+						>
 							{row.getVisibleCells().map((cell) => (
 								<td key={cell.id} className="px-4 py-3">
 									{flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -135,6 +148,32 @@ export const CrimeTable = ({
 					))}
 				</tbody>
 			</table>
+			<div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-white px-4 py-3">
+				<span className="text-sm text-slate-600">
+					Page {table.getState().pagination.pageIndex + 1} of{" "}
+					{Math.max(1, table.getPageCount())}
+				</span>
+
+				<div className="flex items-center gap-2">
+					<button
+						type="button"
+						onClick={() => table.previousPage()}
+						disabled={!table.getCanPreviousPage()}
+						className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
+					>
+						Previous
+					</button>
+
+					<button
+						type="button"
+						onClick={() => table.nextPage()}
+						disabled={!table.getCanNextPage()}
+						className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
+					>
+						Next
+					</button>
+				</div>
+			</div>
 		</div>
 	);
 };

@@ -15,7 +15,9 @@ import { CrimeTable } from "./component/CrimeTable";
 import { filterCrimes } from "./utils/filterCrimes";
 
 function App() {
+	const [invalidPostcodes, setInvalidPostcodes] = useState<string[]>([]);
 	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+
 	const { updateSearchParams, crimeSearchParams } = useCrimeSearchParams();
 
 	const { resolvedPostcodes, failedPostcodes, isPostcodeLoading } =
@@ -25,17 +27,25 @@ function App() {
 		? getMonths(crimeSearchParams.fromMonth, crimeSearchParams.toMonth)
 		: [];
 
-	const { crimes, crimeErrors, isCrimeLoading } = useCrimeQueries(
-		resolvedPostcodes,
-		months,
-	);
+	const { crimes, crimeErrors, isCrimeLoading, hasSuccessfulCrimeQuery } =
+		useCrimeQueries(resolvedPostcodes, months);
 
 	const filteredCrimes = filterCrimes(crimes, columnFilters);
 
-	const handleSearch = (params: CrimeSearchParams) => {
+	const handleSearch = (
+		params: CrimeSearchParams,
+		invalidPostcodes: string[],
+	) => {
+		setInvalidPostcodes(invalidPostcodes);
 		setColumnFilters([]);
 		updateSearchParams(params);
 	};
+
+	const hasNoCrimes =
+		!isPostcodeLoading &&
+		!isCrimeLoading &&
+		hasSuccessfulCrimeQuery &&
+		crimes.length === 0;
 
 	return (
 		<div className="min-h-screen bg-page">
@@ -48,7 +58,29 @@ function App() {
 					crimeSearchParams={crimeSearchParams}
 				/>
 
-				{isPostcodeLoading && <p>Loading postcode data...</p>}
+				{invalidPostcodes.length > 0 && (
+					<div
+						role="alert"
+						className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4"
+					>
+						<h3 className="mb-2 text-sm font-semibold text-amber-800">
+							Some postcodes were ignored
+						</h3>
+
+						<p className="text-sm text-amber-700">
+							Invalid postcodes: {invalidPostcodes.join(", ")}. Searching for
+							the remaining valid postcodes.
+						</p>
+					</div>
+				)}
+
+				{(isPostcodeLoading || isCrimeLoading) && (
+					<p role="status" className="mt-4 text-sm text-slate-600">
+						{isPostcodeLoading
+							? "Loading postcode data..."
+							: "Loading crime data..."}
+					</p>
+				)}
 
 				{failedPostcodes.length > 0 && (
 					<div
@@ -77,8 +109,6 @@ function App() {
 					</div>
 				)}
 
-				{isCrimeLoading && <p>Loading crime data...</p>}
-
 				{crimeErrors.length > 0 && (
 					<div
 						role="alert"
@@ -93,6 +123,16 @@ function App() {
 								<li key={error}>{error}</li>
 							))}
 						</ul>
+					</div>
+				)}
+
+				{hasNoCrimes && (
+					<div className="mt-5 rounded-lg border border-slate-200 bg-white p-8 text-center">
+						<h3 className="font-semibold text-slate-800">No crimes found</h3>
+						<p className="mt-2 text-sm text-slate-500">
+							No crime records were found for the available data. Try another
+							postcode or date range.
+						</p>
 					</div>
 				)}
 

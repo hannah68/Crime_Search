@@ -25,6 +25,8 @@ export const useCrimeQueries = (
 		),
 	});
 
+	const hasSuccessfulCrimeQuery = crimeQueries.some((query) => query.isSuccess);
+
 	const crimeErrors = crimeQueries
 		.filter((query) => query.isError)
 		.map((query) => query.error.message);
@@ -36,5 +38,6 @@ export const useCrimeQueries = (
 		crimes,
 		isCrimeLoading,
 		crimeErrors: [...new Set(crimeErrors)],
+		hasSuccessfulCrimeQuery,
 	};
 };
