@@ -7,11 +7,13 @@ interface CrimeSearchFormProps {
 }
 
 const currentMonth = new Date().toISOString().slice(0, 7);
+const UK_POSTCODE_REGEX = /^(GIR ?0AA|[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2})$/i;
 
 export const CrimeSearchForm = ({
 	onSearch,
 	crimeSearchParams,
 }: CrimeSearchFormProps) => {
+	const [error, setError] = useState("");
 	const [formData, setFormData] = useState({
 		postcode: crimeSearchParams?.postcodes.join(",") || "",
 		fromMonth: crimeSearchParams?.fromMonth || currentMonth,
@@ -20,16 +22,37 @@ export const CrimeSearchForm = ({
 
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
+		setError("");
 		const postcodes = formData.postcode
 			.split(",")
 			.map((p) => p.trim())
 			.filter(Boolean);
-		const crimeSearchParams = {
-			postcodes: postcodes,
+		if (postcodes.length === 0) {
+			setError("Please enter at least one UK postcode.");
+			return;
+		}
+		const validPostcodes = postcodes.filter((postcode) =>
+			UK_POSTCODE_REGEX.test(postcode),
+		);
+		const invalidPostcodes = postcodes.filter(
+			(postcode) => !UK_POSTCODE_REGEX.test(postcode),
+		);
+		if (validPostcodes.length === 0) {
+			setError("Please enter at least one valid UK postcode.");
+			return;
+		}
+		if (formData.fromMonth > formData.toMonth) {
+			setError("End month must be on or after the start month.");
+			return;
+		}
+		if (invalidPostcodes.length > 0) {
+			setError(`Invalid postcodes: ${invalidPostcodes.join(", ")}`);
+		}
+		onSearch({
+			postcodes: validPostcodes,
 			fromMonth: formData.fromMonth,
 			toMonth: formData.toMonth,
-		};
-		onSearch(crimeSearchParams);
+		});
 	};
 
 	return (
@@ -131,6 +154,11 @@ export const CrimeSearchForm = ({
 					Search
 				</button>
 			</form>
+			{error && (
+				<p role="alert" className="mt-2 text-sm text-red-600">
+					{error}
+				</p>
+			)}
 		</section>
 	);
 };
